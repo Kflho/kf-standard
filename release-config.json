@@ -1,0 +1,21 @@
+{
+  "name": "kf-standard",
+  "branch": "main",
+  "include": [
+    "SKILL.md",
+    "README.md",
+    ".gitignore",
+    "release-config.json",
+    "references/",
+    "scripts/",
+    "assets/"
+  ],
+  "exclude": [
+    "tests/",
+    "dev/",
+    "temp/",
+    "pytest.ini",
+    "SYNCED.json",
+    "RELEASE.json"
+  ]
+}
