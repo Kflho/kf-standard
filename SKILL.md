@@ -5,7 +5,7 @@ description: kf 的全部个人规范：文字（语体、用词、Word 排版�
 
 # kf-standard
 
-kf 的个人规范只有这一个入口。规范写在 `references/`，可执行的检查写成脚本；产物由谁生成不在这里定。
+kf 的个人规范写在本 skill：规范在 `references/`，能脚本判的写成检查；产物生成在 `kf-proposal-exports`。
 
 ## 能力分层
 
