@@ -26,4 +26,4 @@
 ## 交付前
 
 1. 改动过的文档按 [writing](writing.md) 复查语体与格式。
-2. 结构、标题层级、相对链接、非备忘录四项按 `kf-personal-development` 的文本一致性检查跑一遍。
+2. 结构、标题层级、相对链接、非备忘录四项按 `kf-personal-development` 的文本一致性检查执行一次。

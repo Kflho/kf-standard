@@ -100,7 +100,7 @@ def rescale_gv(gv_text, k):
 
 
 def natural_pt(dot, gv_path):
-    """跑一遍 dot，返回自然尺寸（pt）。"""
+    """执行一次 dot，返回自然尺寸（pt）。"""
     r = subprocess.run([dot, '-Tsvg', str(gv_path)], capture_output=True, timeout=180)
     if r.returncode != 0:
         return None
