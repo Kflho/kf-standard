@@ -1,6 +1,6 @@
 ---
 name: kf-standard
-description: kf 的全部个人规范：文字（语体、用词、Word 排版、落笔判据）、配图（框架图/技术路线图/计划矩阵的版式、画布与令牌、几何自检）、图表（字号、线号、颜色、图例、长宽比）、软件使用（文档管理、Obsidian、Zotero、读写权限与读取分层）。要定规范、查规范、校产物是否符合规范时用它；开发流程见 kf-personal-development，资源与仓库归属见 kf-resources-management。
+description: kf 的个人规范：文字规范（语体、用词、Word 排版、落笔判据）、配图与图表（三类图版式、画布与令牌、图表字号线号颜色、MATLAB 数据图）、文档管理（Obsidian、Zotero、读写权限、读取分层）。适用于要定规范、查规范、检查产物是否符合规范时；开发流程与闸门（目录、测试、发布、闸门）转发给 kf-personal-development，资源与仓库归属见 kf-resources-management。
 ---
 
 # kf-standard
@@ -17,16 +17,15 @@ kf 的个人规范在本 skill 中维护：条文放在 `references/`，可用�
 
 ## 阶段路由
 
-先按簇定位，再进簇入口文档找具体任务。簇内有多册时，入口文档负责导航，判据与命令仍在各参考文档。
+先按簇定位，再进簇入口文档找具体任务。
 
-| 簇 | 触发 | 先读 | 工具 |
-| --- | --- | --- | --- |
-| 文字规范 | 定语体、写文档、Word 排版、落笔判据、文件归属 | [writing](references/writing.md) | `<kf-service>/scripts/docs/format_docx.py` |
-| 配图与图表 | 画框架图 / 技术路线图 / 计划矩阵、配色字体令牌、指标与图例写法、MATLAB 数据图、图表字号线号颜色 | [figure](references/figure.md) | `scripts/`、`assets/` |
-| 文档管理 | Obsidian、Zotero、读写权限、读取分层 | [doc-management](references/doc-management.md) | `<kf-service>/scripts/config/notes.py`、`<kf-service>/scripts/docs/zotero.py` |
-| 语言风格与文字质量 | 用词、去 AI 味、词表 | `<kf-proposal>/references/text-quality.md`、`text-norms.md` | `<kf-proposal>/scripts/text_check.py` |
-| 开发流程与闸门 | 目录、测试、发布、闸门 | 调用 `kf-personal-development` | `<kf-dev>/scripts/check_all.py` |
-
+| 触发 | 先读 | 工具 |
+| --- | --- | --- |
+| 文字规范：定语体、写文档、Word 排版、落笔判据、文件归属 | [writing](references/writing.md) | `<kf-service>/scripts/docs/format_docx.py` |
+| 配图与图表：画框架图/技术路线图/计划矩阵、配色与令牌、指标与图例、MATLAB 数据图、图表字号线号颜色 | [figure](references/figure.md) | `scripts/`、`assets/` |
+| 文档管理：Obsidian、Zotero、读写权限、读取分层 | [doc-management](references/doc-management.md) | `<kf-service>/scripts/config/notes.py`、`<kf-service>/scripts/docs/zotero.py` |
+| 语言风格与文字质量：用词、去 AI 味、词表 | `<kf-proposal>/references/text-quality.md`、`text-norms.md` | `<kf-proposal>/scripts/text_check.py` |
+| 开发流程与闸门：目录、测试、发布、闸门 | 调用 `kf-personal-development` | `<kf-dev>/scripts/check_all.py` |
 ## 边界
 
 - 文档位置、仓库归属、配置与密钥：`kf-resources-management`。

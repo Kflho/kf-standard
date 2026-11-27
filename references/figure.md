@@ -7,7 +7,7 @@
 | 任务 | 先读 | 入口 |
 | --- | --- | --- |
 | 画框架图、技术路线图、计划矩阵 | [figure-types](figure-types.md) | `scripts/layout_flow.py`、`scripts/fit_canvas.py`、`assets/template.svg` |
-| 选引擎、定画布与导出方式 | [figure-engine](figure-engine.md) | `scripts/render_svg.py`、`scripts/svg_to_pdf.py` |
+| 选引擎、定画布与导出方式 | [figure-engine](figure-engine.md)、[基准用例](design-notes/bench/content.md) | `scripts/render_svg.py`、`scripts/svg_to_pdf.py` |
 | 配配色、字体、字号、线宽、间距 | [design-tokens](design-tokens.md)、[style-tokens](style-tokens.md) | `scripts/tokens.py` |
 | 指标、术语、图例与标注写法 | [indicator-wording](indicator-wording.md) | — |
 | 用 Graphviz 画关系图与流程图 | [graphviz-usage](graphviz-usage.md) | `scripts/gv_figure.py` |
