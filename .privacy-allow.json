@@ -1,0 +1,7 @@
+{
+  "allow": [
+    "c:/windows/fonts",
+    "c:/program files",
+    "<chrome-path>"
+  ]
+}
