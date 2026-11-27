@@ -17,18 +17,15 @@ kf 的个人规范只有这一个入口。规范写在 `references/`，可执行
 
 ## 阶段路由
 
-| 触发 | 先读 | 工具 |
-| --- | --- | --- |
-| 定语体、写文档、Word 排版、落笔判据、文件归属 | [writing](references/writing.md) | `<kf-service>/scripts/docs/format_docx.py` |
-| 语言风格、用词、去 AI 味、词表 | `<kf-proposal>/references/text-quality.md`、`text-norms.md` | `<kf-proposal>/scripts/text_check.py` |
-| 画框架图 / 技术路线图 / 计划矩阵 | [figure-types](references/figure-types.md)、[figure-engine](references/figure-engine.md) | `scripts/layout_flow.py`、`scripts/fit_canvas.py`、`assets/template.svg` |
-| 配色、字体、画布尺寸、间距令牌 | [style-tokens](references/style-tokens.md)、[design-tokens](references/design-tokens.md) | `scripts/tokens.py` |
-| 指标、术语、图例的写法 | [indicator-wording](references/indicator-wording.md)、[graphviz-usage](references/graphviz-usage.md) | `scripts/gv_figure.py` |
-| MATLAB 数据图产物 | [matlab-figures](references/matlab-figures.md) | `assets/matlab/export_figure.m`、`figure_cases.m` |
-| 图表的字号、线号、颜色、图例、长宽比 | [chart-norms](references/chart-norms.md) | — |
-| 产物定稿前的几何自检 | [figure-types](references/figure-types.md) 的「自检」 | `scripts/check_overlap.py`、`check_symbols.py`、`check_spacing.py`、`check_connectors.py`、`check_consistency.py`、`audit_text.py`、`render_svg.py`、`svg_to_pdf.py` |
-| 文档管理：Obsidian、Zotero、读写权限、读取分层 | [doc-management](references/doc-management.md) | `<kf-service>/scripts/config/notes.py`、`<kf-service>/scripts/docs/zotero.py` |
-| 开发流程、目录与闸门 | 调用 `kf-personal-development` | `<kf-dev>/scripts/check_all.py` |
+先按簇定位，再进簇入口文档找具体任务。簇内有多册时，入口文档负责导航，判据与命令仍在各参考文档。
+
+| 簇 | 触发 | 先读 | 工具 |
+| --- | --- | --- | --- |
+| 文字规范 | 定语体、写文档、Word 排版、落笔判据、文件归属 | [writing](references/writing.md) | `<kf-service>/scripts/docs/format_docx.py` |
+| 配图与图表 | 画框架图 / 技术路线图 / 计划矩阵、配色字体令牌、指标与图例写法、MATLAB 数据图、图表字号线号颜色 | [figure](references/figure.md) | `scripts/`、`assets/` |
+| 文档管理 | Obsidian、Zotero、读写权限、读取分层 | [doc-management](references/doc-management.md) | `<kf-service>/scripts/config/notes.py`、`<kf-service>/scripts/docs/zotero.py` |
+| 语言风格与文字质量 | 用词、去 AI 味、词表 | `<kf-proposal>/references/text-quality.md`、`text-norms.md` | `<kf-proposal>/scripts/text_check.py` |
+| 开发流程与闸门 | 目录、测试、发布、闸门 | 调用 `kf-personal-development` | `<kf-dev>/scripts/check_all.py` |
 
 ## 边界
 
