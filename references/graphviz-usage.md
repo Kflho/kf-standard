@@ -28,10 +28,10 @@ n [shape=plaintext, margin=0, label=<
 
 | 项 | 规则 |
 | --- | --- |
-| 外层尖括号 | `label=< … >` 里必须是**恰好一张** `<TABLE>`；少一层尖括号 → `syntax error near '>'` |
+| 外层尖括号 | `label=< … >` 里必须是**恰好一张** `<TABLE>`；少一层尖括号 → `syntax error near '>'` |（人工：画图前按本节判据逐项目视核对）
 | 换行 | HTML label 里用 `<BR/>`；**普通** label 用 `\n`。混用会把 `<BR/>` 原样打出来 |
-| 字号 | HTML label 内用 `<FONT POINT-SIZE="9">`，**不是 `fontsize=`**；因此按比例缩放脚本必须同时处理 `fontsize=` 与 `POINT-SIZE=` |
-| 尺寸 | `WIDTH`/`HEIGHT` 默认是**最小值**，内容大会撑开；要**精确等宽**必须加 `FIXEDSIZE="TRUE"`（且 WIDTH/HEIGHT 都要给） |
+| 字号 | HTML label 内用 `<FONT POINT-SIZE="9">`，**不是 `fontsize=`**；因此按比例缩放脚本必须同时处理 `fontsize=` 与 `POINT-SIZE=` |（人工：画图前按本节判据逐项目视核对）
+| 尺寸 | `WIDTH`/`HEIGHT` 默认是**最小值**，内容大会撑开；要**精确等宽**必须加 `FIXEDSIZE="TRUE"`（且 WIDTH/HEIGHT 都要给） |（人工：画图前按本节判据逐项目视核对）
 | 对齐 | `ALIGN="LEFT|CENTER|RIGHT"`（水平）、`BALIGN`（垂直）；`<BR ALIGN="LEFT"/>` 控制单行对齐 |
 | 跨格 | `ROWSPAN` / `COLSPAN` 可用；`PORT` 加在 `<TD>` 上，边用 `node:port` 引用 |
 | 不支持的属性 | `PENWIDTH` 在 `<TD>` 上**非法**（会被忽略并告警）；线宽只能靠最外层 `penwidth` 或嵌套 `<TABLE>` |
@@ -47,11 +47,11 @@ n [shape=plaintext, margin=0, label=<
 1. **整张表装进一个节点**（推荐）：所有行列由同一张 `<TABLE>` 决定，列边界**不可能**不一致。
    代价：同一节点内的单元格之间**不能画边**（边只能连不同节点）。
 2. **多节点但几何锁死**：每个格都 `FIXEDSIZE="TRUE"` + 相同 `WIDTH`/`HEIGHT`，使每行表宽逐点相同，
-   再靠 `dot` 居中 → 行与行重合。可行但脆（改一个字就可能越界），只在"行间必须画箭头"时用。
+   再靠 `dot` 居中 → 行与行重合。可行但脆（改一个字就可能越界），只在"行间必须画箭头"时用。（人工：画图前按本节判据逐项目视核对）
 
 ## 2. 布局控制（dot 引擎）
 
-| 目标 | 正确做法 | 不要用 |
+| 目标 | 正确做法 | 不要用 |（人工：画图前按本节判据逐项目视核对）
 | --- | --- | --- |
 | 同排 | `{rank=same; a; b; c}` | 靠声明顺序猜 |
 | 层距 / 同层间距 | `ranksep` / `nodesep`（英寸） | 塞空格 |

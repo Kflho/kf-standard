@@ -4,7 +4,7 @@
 
 ## 簇内路由
 
-| 任务 | 先读 | 入口 |
+| 任务 | 先读 | 入口 |（人工：按图型入口逐项核对）
 | --- | --- | --- |
 | 画框架图、技术路线图、计划矩阵 | [figure-types](figure-types.md) | `scripts/layout_flow.py`、`scripts/fit_canvas.py`、`assets/template.svg` |
 | 选引擎、定画布与导出方式 | [figure-engine](figure-engine.md)、[基准用例](design-notes/bench/content.md) | `scripts/render_svg.py`、`scripts/svg_to_pdf.py` |

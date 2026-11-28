@@ -63,8 +63,8 @@ for k = 1:3
 end
 ```
 
-要点：每轮**新建** `figure`，文件名唯一，导出后 `close(fig)`；不要复用同一句柄、
-不要在图窗里累积旧曲线。重跑前清空该实验的旧图。
+要点：每轮**新建** `figure`，文件名唯一，导出后 `close(fig)`；不要复用同一句柄、（人工：MATLAB 出图前逐项目视核对）
+不要在图窗里累积旧曲线。重跑前清空该实验的旧图。（人工：MATLAB 出图前逐项目视核对）
 
 ### 3.3 分栏图（tiledlayout）
 
@@ -82,7 +82,7 @@ export_figure(fig, outDir, 'case_tiles', 7.5);
 close(fig);
 ```
 
-要点：`run_visualization` 一次遍历整个 figure 的全部 axes，**只调一次**，不要在每个
+要点：`run_visualization` 一次遍历整个 figure 的全部 axes，**只调一次**，不要在每个（人工：MATLAB 出图前逐项目视核对）
 `nexttile` 里重复调；`sgtitle` 由封装统一字体。
 
 ### 3.4 半对数 + 参考线
@@ -106,7 +106,7 @@ close(fig);
 - 中英双语各一套，写 `bin/exports/figures/{cn,eng}/experiment_XX/`；语言无关图放
   `bin/exports/figures/` 根目录。单语课程报告可以平铺 `figures/`，但同一交付内路径要一致；
 - 标题单行，不带实验编号；超宽时精简措辞，数值参数放图例。`run_visualization` 以
-  48 个半角宽为上限，出现 `[run_visualization] 标题超宽` 告警必须改标题后重跑；
+  48 个半角宽为上限，出现 `[run_visualization] 标题超宽` 告警必须改标题后重跑；（人工：MATLAB 出图前逐项目视核对）
 - 重跑前清空该实验已有产出，避免新旧图混在一起；
 - 图片只标注论文已定义的参数，实现细节（Monte Carlo 次数、仿真步数）不进图；
 - 图片由实验脚本生成，写作阶段不重画；正文 `\includegraphics` 路径、图号/图注与图文件
