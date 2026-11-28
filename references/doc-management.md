@@ -23,6 +23,8 @@
 | 笔记核心内容（概论、功能、规范） | 只读；要改先停下报告，等用户决定 |（人工：读文档前按本节分层核对）
 | 用户手写文字 | 只读，不复述、不改写 |
 
+改笔记前 `check_note_scope.py snapshot`，改完 `check_note_scope.py check`；`# tests` 之外有变化返回 1。
+
 ## 交付前
 
 1. 改动过的文档按 [writing](writing.md) 复查语体与格式。
