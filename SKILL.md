@@ -24,7 +24,7 @@ kf 的个人规范在本 skill 中维护：条文放在 `references/`，可用�
 | 文字规范：定语体、写文档、Word 排版、落笔判据、文件归属 | [writing](references/writing.md) | `<kf-service>/scripts/docs/format_docx.py` |
 | 配图与图表：画框架图/技术路线图/计划矩阵、配色与令牌、指标与图例、MATLAB 数据图、图表字号线号颜色 | [figure](references/figure.md) | `scripts/`、`assets/` |
 | 文档管理：Obsidian、Zotero、读写权限、读取分层 | [doc-management](references/doc-management.md) | `<kf-service>/scripts/config/notes.py`、`<kf-service>/scripts/docs/zotero.py` |
-| 语言风格与文字质量：用词、去 AI 味、词表 | `<kf-proposal>/references/text-quality.md`、`text-norms.md` | `<kf-proposal>/scripts/text_check.py` |
+| 语言风格与文字质量：用词、去 AI 味、词表 | `<kf-proposal>/references/text-quality.md`、`text-norms.md` | `scripts/check_text.py`（总入口，内部调用文字检查） |
 | 界面规范与审查：弹窗、设置页、状态栏、界面乱 | `<kf-proposal>/references/interface.md`、`interface-review.md` | `<kf-service>/scripts/ui/cdp.py` 截图 |
 | 开发流程与闸门：目录、测试、发布、闸门 | 调用 `kf-personal-development` | `<kf-dev>/scripts/check_all.py` |
 ## 边界
