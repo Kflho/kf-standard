@@ -103,8 +103,8 @@ close(fig);
 ## 4 产物规则
 
 - 只输出 PNG，不保存 `.fig`；不引入第三方绘图库；
-- 中英双语各一套，写 `bin/exports/figures/{cn,eng}/experiment_XX/`；语言无关图放
-  `bin/exports/figures/` 根目录。单语课程报告可以平铺 `figures/`，但同一交付内路径要一致；
+- 中英双语各一套，写 `outputs/figures/{cn,eng}/experiment_XX/`；语言无关图放
+  `outputs/figures/` 根目录。单语课程报告可以平铺 `figures/`，但同一交付内路径要一致；
 - 标题单行，不带实验编号；超宽时精简措辞，数值参数放图例。`run_visualization` 以
   48 个半角宽为上限，出现 `[run_visualization] 标题超宽` 告警必须改标题后重跑；（人工：MATLAB 出图前逐项目视核对）
 - 重跑前清空该实验已有产出，避免新旧图混在一起；
@@ -121,7 +121,7 @@ close(fig);
 
 - [ ] 所有图走 `run_visualization`，没有逐脚本设字体/线宽；
 - [ ] 输出为 PNG、无 `.fig`，分辨率 ≥300 dpi；
-- [ ] `bin/exports/figures/...` 路径与语言版本齐全（或单语路径一致）；
+- [ ] `outputs/figures/...` 路径与语言版本齐全（或单语路径一致）；
 - [ ] 无 `[run_visualization] 标题超宽` 告警；标题单行、不带实验编号；
 - [ ] 重跑前旧图已清理；
 - [ ] 逐张打开看过：非空白、曲线与坐标图例符合预期；

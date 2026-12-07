@@ -11,7 +11,7 @@
 | 内容 | 在哪 |
 | --- | --- |
 | 写法、排版、字体的定义 | `fundamental note`「格式」 |
-| 论文格式（标题三档、上标引文、参考文献） | `office word`，由 `data note`「格式规范」指向 |
+| 论文格式 | Word 见 `office word`（由 `data note`「格式规范」指向）；LaTeX 见 `academic-writing-skill` 的 `latex-paper-en` / `latex-thesis-zh` |
 | 语体与用词 | `data note`「语言风格规范」；学术语体的细则在 `project note-产出-论文-语言风格` |
 | 笔记写法 | `note note` |
 | 文件与数据管理 | `data note` |
@@ -37,9 +37,22 @@
 5. 直接描述内容：写清谁、在什么条件下、做什么、结果是什么。拟人、比喻、设问、虚假对比与否定祈使句都不承担说明；否定祈使句只用于必须列出的禁止事项，并写出对象与该禁止事项要排除的后果。（`别把临时文件留下` 写成 `临时文件用完即删`）（scripts/text_consistency.py）
 6. 任务书、要求文档与投稿材料清单：条目写成对象、条件与判据，不写「照抄」「别改」「谁负责」这类口令式短句；表格单元格用名词短语，括号里不放提醒；小节标题写成名词短语。（`## 稿件信息（照抄，不改）` 写成 `## 稿件信息`，正文写 `下列信息以稿件为准`）（人工：任务书检查）
 
+## 论文格式
+
+论文版式按交付格式分两套，成稿前都要过编译与页数：
+
+| 格式 | 规范 | 入口 |
+| --- | --- | --- |
+| Word | 标题三档、上标引文、参考文献排法、字号与行距，原文在 `office word`「论文格式」，落地按下节「Word 排版」 | `<kf-service>/scripts/docs/format_docx.py` |
+| LaTeX | 版式与格式修订调 `academic-writing-skill`：英文 `latex-paper-en`、中文 `latex-thesis-zh`；期刊模板与页数按项目 `docs/requirement_docs/` 的要求 | 对应子 skill 的 `SKILL.md` |
+
+判据：编译日志无 `!`、无未定义引用；页数不超过目标期刊或学校模板；图表字号与正文一致。
+
+源码注释：`.tex` 只留模板自带注释，不给 agent 写提醒；核对 `python <kf-proposal>/scripts/check_tex_source.py 论文.tex`。
+
 ## Word 排版
 
-交付 Word 一律按下面这套设置；任务书另有规定的，按任务书改数，版式结构不变。字号与行距的默认值取自用户的《office word》「论文格式」。（人工：按 Word 排版检查单核对）
+本节只管 Word 交付；LaTeX 见上节。交付 Word 一律按下面这套设置；任务书另有规定的，按任务书改数，版式结构不变。字号与行距的默认值取自用户的《office word》「论文格式」。（人工：按 Word 排版检查单核对）
 
 ### 文字
 
@@ -84,7 +97,7 @@
 
 ## 文件归属
 
-新增文件先定归属再写：判断不了就用 `data note` 的单一功能规范，一份文件只回答一个问题，产物按功能拆分。项目内位置（`src/` 脚本、`bin/` 交付物、`data/` 中间产物、`dev/` 草稿）由项目的 `AGENTS.md` 规定。（check_layout.py）
+新增文件先定归属再写：判断不了就用 `data note` 的单一功能规范，一份文件只回答一个问题，产物按功能拆分。项目内位置（`src/` 代码、`docs/` 文档、`outputs/` 产出、`inputs/` 输入、`data/` 数据、`dev/` 草稿）由项目的 `AGENTS.md` 规定。（check_layout.py）
 
 ## 文字规范总表
 
