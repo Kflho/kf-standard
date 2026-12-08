@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""文字检查总入口：一致性、可读性、界面文字。
+"""文字检查总入口：一致性、可读性、界面文字、英文与 LaTeX 源文本。
 
 用法：
     python scripts/check_text.py --mode all --root <项目> --tests <测试仓>
     python scripts/check_text.py --mode consistency --root <项目>
     python scripts/check_text.py --mode readability --root <项目> --tests <测试仓>
     python scripts/check_text.py --mode ui --root <项目>
+    python scripts/check_text.py --mode tex --path <论文.tex> [--warnings]
+    python scripts/check_text.py --mode all --root <项目> --path <论文.tex>
 
-子脚本由 kf-proposal-exports 提供；找不到时退出 1，不静默跳过。
+一致性、可读性与界面文字的子脚本由 kf-proposal-exports 提供，找不到时退出 1，
+不静默跳过；英文与 LaTeX 源文本检查在本 skill 的 `scripts/check_english.py`，
+默认只报 error，加 `--warnings` 同时报 warning。
 """
 from __future__ import annotations
 
@@ -19,7 +23,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-MODES = ("all", "consistency", "readability", "ui")
+MODES = ("all", "consistency", "readability", "ui", "tex")
+HERE = Path(__file__).resolve().parent
 
 
 def proposal_script(name: str) -> Path | None:
@@ -36,7 +41,14 @@ def proposal_script(name: str) -> Path | None:
     return next((path for path in candidates if path.is_file()), None)
 
 
-def commands(mode: str, root: Path, tests: str, commit: bool) -> list[tuple[str, list[str]]]:
+def tex_paths(root: Path, paths: list[str]) -> list[str]:
+    if paths:
+        return paths
+    return [str(p) for p in sorted(root.rglob("*.tex"))]
+
+
+def commands(mode: str, root: Path, tests: str, commit: bool,
+             paths: list[str], warnings: bool) -> list[tuple[str, list[str]]]:
     out = []
     if mode in ("all", "consistency"):
         script = proposal_script("text_consistency.py")
@@ -56,6 +68,13 @@ def commands(mode: str, root: Path, tests: str, commit: bool) -> list[tuple[str,
         if script is None:
             raise FileNotFoundError("ui_text_check.py")
         out.append(("ui", [str(script), "--root", str(root)]))
+    if mode == "tex" or (mode == "all" and (paths or list(root.rglob("*.tex")))):
+        targets = tex_paths(root, paths)
+        if targets:
+            argv = [str(HERE / "check_english.py"), *targets, "--format", "auto"]
+            if warnings:
+                argv.append("--warnings")
+            out.append(("english", argv))
     return out
 
 
@@ -64,12 +83,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mode", choices=MODES, default="all")
     parser.add_argument("--root", default=".")
     parser.add_argument("--tests", default="")
+    parser.add_argument("--path", action="append", default=[], help=".tex 文件或目录，可重复")
+    parser.add_argument("--warnings", action="store_true")
     parser.add_argument("--commit", action="store_true")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
     try:
-        jobs = commands(args.mode, root, args.tests, args.commit)
+        jobs = commands(args.mode, root, args.tests, args.commit, args.path, args.warnings)
     except FileNotFoundError as exc:
         print(f"找不到文字检查脚本：{exc}", file=sys.stderr)
         return 1

@@ -1,38 +1,59 @@
 ---
 name: kf-standard
-description: kf 的个人规范：文字规范（语体、用词、落笔判据）、论文格式（Word 与 LaTeX）、界面规范（弹窗、设置页、状态栏，转 kf-proposal-exports）、配图与图表（三类图版式、画布与令牌、图表字号线号颜色、MATLAB 数据图）、文档管理（Obsidian、Zotero、读写权限、读取分层）。适用于要定规范、查规范、查界面规范、检查产物是否符合规范时；开发流程与闸门（目录、测试、发布、闸门）转发给 kf-personal-development，资源与仓库归属见 kf-resources-management。
+description: kf 的个人规范：语言风格与情景匹配（情景定语体；严谨性：专有名词与概念先调研、禁用别名、禁止自造词；文本一致性；去 AI 味；统一导出、逐条判断、回填；学术语体，论文撰写、改稿与投稿审阅调用 academic-writing-skills）、文字格式（落笔、论文 Word/LaTeX 格式、文件归属）、英文文字与 LaTeX 源文本检查、配图与图表（画框架图、路线图、计划矩阵、配图版式与令牌、三类图版式、画布与令牌、图表字号线号颜色、MATLAB 数据图）、文档管理（Obsidian、Zotero、读写权限、读取分层）。适用于要定规范、查规范、判断语体是否匹配情景、检查产物是否符合规范时；开发流程与闸门转发给 kf-personal-development，资源与仓库归属见 kf-resources-management。
 ---
 
 # kf-standard
 
-kf 的个人规范在本 skill 中维护：条文放在 `references/`，可用脚本判定的内容写成检查。产物生成方式由 `kf-proposal-exports` 规定。
+kf 的所有个人规范都在本 skill：条文放 `references/`，能脚本判定的写成 `scripts/` 的检查，产物生成方式由 `kf-proposal-exports` 规定。
+
+## 能力清单
+
+| 能力 | 规范 | 脚本 | 状态 |
+| --- | --- | --- | --- |
+| 语言风格：情景匹配、语体选择、AI 痕迹分层 | [writing](references/writing.md)「语言风格与情景匹配」 | `scripts/check_text.py` | 已建 |
+| 严谨性：专有名词与概念先调研、禁止自造词 | [writing](references/writing.md)「严谨性」 | `check_text.py --mode consistency` | 已建 |
+| 文本一致性：覆盖范围、结构参照、同步维护 | [writing](references/writing.md)「文本一致性」 | `check_text.py --mode consistency` | 已建 |
+| 去 AI 味与 humanizer | [writing](references/writing.md)「去 AI 味」、`<kf-proposal>/references/text-quality.md` | `check_text.py --mode consistency --warnings` | 已建 |
+| 文字格式：落笔、论文 Word/LaTeX、文件归属、tex 源码注释 | [writing](references/writing.md)「文字格式」 | `<kf-service>/scripts/docs/format_docx.py`、`<kf-proposal>/scripts/check_tex_source.py` | 已建 |
+| 英文文字与 LaTeX 源文本：去 AI 味、学术语体、`\ref` 与引用 | [english-writing](references/english-writing.md) | `scripts/check_english.py` | 已建 |
+| 配图：框架图 / 路线图 / 计划矩阵、SVG 版式与令牌 | [figure-types](references/figure-types.md)、[figure](references/figure.md)、[figure-engine](references/figure-engine.md) | `check_overlap.py`、`check_symbols.py`、`check_connectors.py`、`check_consistency.py`、`check_spacing.py` | 已建 |
+| 图表：可读性、线号、颜色、图例、长宽比例、指标表述 | [chart-norms](references/chart-norms.md)、[indicator-wording](references/indicator-wording.md) | 人工 | 人工 |
+| MATLAB 数据图 | [matlab-figures](references/matlab-figures.md)、`assets/matlab/` | 人工 | 人工 |
+| 文档管理：Obsidian、Zotero、读写权限、读取分层 | [doc-management](references/doc-management.md) | `<kf-resources>/scripts/config/notes.py`、`<kf-service>/scripts/docs/zotero.py` | 已建 |
+| 检查入口 | — | `scripts/check_text.py --mode all\|consistency\|readability\|ui\|tex` | 已建 |
 
 ## 能力分层
 
 | 层 | 内容 | 何时加载 |
 | --- | --- | --- |
-| **常驻** | 本文件（五类规范的入口与边界） | 每次会话 |
-| **选择性** | `references/` 各册，按触发读一册 | 对应任务出现时 |
-| **交付前一次** | 产物自检脚本（几何、符号、间距、文字） | 产物定稿前 |
+| **常驻** | 本文件（能力清单、边界） | 每次会话 |
+| **选择性** | `references/` 各册，按能力取一册 | 对应任务出现时 |
+| **交付前一次** | `scripts/` 自检（文字、几何、符号、间距） | 产物定稿前 |
 
 ## 阶段路由
 
-先按簇定位，再进簇入口文档找具体任务。（人工：按开发规范与阶段路由核对）
-
-| 触发 | 先读 | 工具 |（人工：按开发规范与阶段路由核对）
+| 触发 | 先读 | 工具 |
 | --- | --- | --- |
-| 文字规范：定语体、写文档、落笔判据、文件归属；论文格式（Word 与 LaTeX） | [writing](references/writing.md) | `<kf-service>/scripts/docs/format_docx.py` |
-| 配图与图表：画框架图/技术路线图/计划矩阵、配色与令牌、指标与图例、MATLAB 数据图、图表字号线号颜色 | [figure](references/figure.md) | `scripts/`、`assets/` |
-| 文档管理：Obsidian、Zotero、读写权限、读取分层 | [doc-management](references/doc-management.md) | `<kf-resources>/scripts/config/notes.py`、`<kf-service>/scripts/docs/zotero.py` |
-| 语言风格与文字质量：用词、去 AI 味、词表 | `<kf-proposal>/references/text-quality.md`、`text-norms.md` | `scripts/check_text.py`（总入口，内部调用文字检查） |
-| 界面规范与审查：弹窗、设置页、状态栏、界面乱 | `<kf-proposal>/references/interface.md`、`interface-review.md` | `<kf-service>/scripts/ui/cdp.py` 截图 |
-| 开发流程与闸门：目录、测试、发布、闸门 | 调用 `kf-personal-development` | `<kf-dev>/scripts/check_all.py` |
+| 定语体、判断情景是否匹配、写论文 / 报告 / 申报材料 | [writing](references/writing.md)「语言风格与情景匹配」 | `check_text.py` |
+| 学术语体：论文撰写、改稿、投稿审阅 | [writing](references/writing.md)「语言风格与情景匹配」、[english-writing](references/english-writing.md) | `academic-writing-skills` 的 `paper-writing-studio` / `latex-paper-en` / `paper-audit`（按需调一个）；写完跑 `check_text.py` |
+| 专有名词、概念、禁用别名、禁止自造词 | [writing](references/writing.md)「严谨性」 | `check_text.py --mode consistency` |
+| 文本一致性：README / 开发文档 / Obsidian / 清单同一说法 | [writing](references/writing.md)「文本一致性」 | `check_text.py --mode consistency` |
+| 去 AI 味、humanizer、用户说「注意文本规范」 | [writing](references/writing.md)「去 AI 味」 | `check_text.py --mode consistency --warnings` |
+| 统一导出、逐条判断、回填 | [writing](references/writing.md)「统一导出、逐条判断、回填」 | `<kf-proposal>/scripts/ui_text_check.py` |
+| 论文格式：Word 排版、LaTeX、tex 源码注释 | [writing](references/writing.md)「论文格式」 | `format_docx.py`、`check_tex_source.py` |
+| 英文文字、LaTeX 源文本的 AI 味与学术语体 | [english-writing](references/english-writing.md) | `check_english.py` |
+| 画框架图 / 路线图 / 计划矩阵、配图版式与令牌 | figure-types、figure、figure-engine、design-tokens、style-tokens | 检查脚本见能力清单 |
+| 图表可读性、线号、颜色、图例、比例、指标表述 | chart-norms、indicator-wording | 人工 |
+| 文档位置、Obsidian、Zotero、权限、读取分层 | [doc-management](references/doc-management.md) | `notes.py`、`zotero.py` |
+| 文字、几何、符号、间距的收尾检查 | — | `scripts/check_text.py --mode ...` |
+
 ## 边界
 
 - 文档位置、仓库归属、配置与密钥：`kf-resources-management`。
-- 产物生成与交付：页片、文字质量与界面规范在 `kf-proposal-exports`；文档格式转换在 `kf-personal-service`。
+- 产物生成与交付：页片、文字质量、界面规范在 `kf-proposal-exports`。
 - 开发流程、测试、发布：`kf-personal-development`。
 
 ## 参考
 
-五类规范的原文都在 `references/`，判据以各册为准。规范改了先改这里，再改各项目里的生成脚本与测试；两份写法冲突时以本 skill 为准。（tests/）
+条文都在 `references/`，判据以本 skill 为准；两份写法冲突时改这里，再改引用它的脚本与测试（`tests/` 记录脚本覆盖映射）。
