@@ -1,6 +1,6 @@
 ---
 name: kf-standard
-description: kf 的个人规范：语言风格与情景匹配（情景定语体；严谨性：专有名词与概念先调研、禁用别名、禁止自造词；文本一致性；去 AI 味；统一导出、逐条判断、回填；学术语体，论文撰写、改稿与投稿审阅调用 academic-writing-skills）、文字格式（落笔、论文 Word/LaTeX 格式、文件归属）、英文文字与 LaTeX 源文本检查、配图与图表（画框架图、路线图、计划矩阵、配图版式与令牌、三类图版式、画布与令牌、图表字号线号颜色、MATLAB 数据图）、文档管理（Obsidian、Zotero、读写权限、读取分层）。适用于要定规范、查规范、判断语体是否匹配情景、检查产物是否符合规范时；开发流程与闸门转发给 kf-personal-development，资源与仓库归属见 kf-resources-management。
+description: kf 的个人规范：语言风格与情景匹配（情景定语体；严谨性：专有名词与概念先调研、禁用别名、禁止自造词；文本一致性；去 AI 味；统一导出、逐条判断、回填；学术语体，论文撰写、改稿与投稿审阅调用 academic-writing-skills）、文字格式（落笔、论文 Word/LaTeX 格式、文件归属）、英文文字与 LaTeX 源文本检查、配图与图表（画框架图、路线图、计划矩阵、配图版式与令牌、三类图版式、画布与令牌、图表字号线号颜色、MATLAB 数据图、论文报告 PPT 结构）、文档管理（Obsidian、Zotero、读写权限、读取分层）。适用于要定规范、查规范、判断语体是否匹配情景、检查产物是否符合规范时；开发流程与闸门转发给 kf-personal-development，资源与仓库归属见 kf-resources-management。
 ---
 
 # kf-standard
@@ -20,6 +20,7 @@ kf 的所有个人规范都在本 skill：条文放 `references/`，能脚本判
 | 配图：框架图 / 路线图 / 计划矩阵、SVG 版式与令牌 | [figure-types](references/figure-types.md)、[figure](references/figure.md)、[figure-engine](references/figure-engine.md) | `check_overlap.py`、`check_symbols.py`、`check_connectors.py`、`check_consistency.py`、`check_spacing.py` | 已建 |
 | 图表：可读性、线号、颜色、图例、长宽比例、指标表述 | [chart-norms](references/chart-norms.md)、[indicator-wording](references/indicator-wording.md) | 人工 | 人工 |
 | MATLAB 数据图 | [matlab-figures](references/matlab-figures.md)、`assets/matlab/` | 人工 | 人工 |
+| 论文报告 PPT 结构：页序、页型与内容规则 | [paper-report-ppt](references/paper-report-ppt.md) | `<kf-proposal>/references/paper-report-deck.md`、`deck_gate.py` | 已建 |
 | 文档管理：Obsidian、Zotero、读写权限、读取分层 | [doc-management](references/doc-management.md) | `<kf-resources>/scripts/config/notes.py`、`<kf-service>/scripts/docs/zotero.py` | 已建 |
 | 检查入口 | — | `scripts/check_text.py --mode all\|consistency\|readability\|ui\|tex` | 已建 |
 
@@ -45,6 +46,7 @@ kf 的所有个人规范都在本 skill：条文放 `references/`，能脚本判
 | 英文文字、LaTeX 源文本的 AI 味与学术语体 | [english-writing](references/english-writing.md) | `check_english.py` |
 | 画框架图 / 路线图 / 计划矩阵、配图版式与令牌 | figure-types、figure、figure-engine、design-tokens、style-tokens | 检查脚本见能力清单 |
 | 图表可读性、线号、颜色、图例、比例、指标表述 | chart-norms、indicator-wording | 人工 |
+| 写论文报告 PPT、答辩 PPT 结构、论文汇报页序 | [paper-report-ppt](references/paper-report-ppt.md) | `<kf-proposal>/references/paper-report-deck.md`、`deck_gate.py` |
 | 文档位置、Obsidian、Zotero、权限、读取分层 | [doc-management](references/doc-management.md) | `notes.py`、`zotero.py` |
 | 文字、几何、符号、间距的收尾检查 | — | `scripts/check_text.py --mode ...` |
 
