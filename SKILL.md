@@ -14,6 +14,7 @@ kf 的所有个人规范都在本 skill：条文放 `references/`，能脚本判
 | 语言风格：情景匹配、语体选择、AI 痕迹分层 | [writing](references/writing.md)「语言风格与情景匹配」 | `scripts/check_text.py` | 已建 |
 | 严谨性：专有名词与概念先调研、禁止自造词 | [writing](references/writing.md)「严谨性」 | `check_text.py --mode consistency` | 已建 |
 | 术语、公式、概念首现：论文英文对照、领域通用概念、论文自提概念解释 | [writing](references/writing.md)「术语、公式、概念与方法的首现解释」、[paper-report-ppt](references/paper-report-ppt.md) | 人工逐节/逐页核对；术语登记项目术语表 | 人工 |
+| 文本服务对象：读者路径、概念先解释后使用、目标与问题对应 | [writing](references/writing.md)「文本服务对象：读者路径与逻辑检查」 | 人工按读者顺序通读 | 人工 |
 | 文本一致性：覆盖范围、结构参照、同步维护 | [writing](references/writing.md)「文本一致性」 | `check_text.py --mode consistency` | 已建 |
 | 去 AI 味与 humanizer | [writing](references/writing.md)「去 AI 味」、`<kf-proposal>/references/text-quality.md` | `check_text.py --mode consistency --warnings` | 已建 |
 | 文字格式：落笔、论文 Word/LaTeX、文件归属、tex 源码注释 | [writing](references/writing.md)「文字格式」 | `<kf-service>/scripts/docs/format_docx.py`、`<kf-proposal>/scripts/check_tex_source.py` | 已建 |
@@ -41,6 +42,7 @@ kf 的所有个人规范都在本 skill：条文放 `references/`，能脚本判
 | 学术语体：论文撰写、改稿、投稿审阅 | [writing](references/writing.md)「语言风格与情景匹配」、[english-writing](references/english-writing.md) | `academic-writing-skills` 的 `paper-writing-studio` / `latex-paper-en` / `paper-audit`（按需调一个）；写完跑 `check_text.py` |
 | 专有名词、概念、禁用别名、禁止自造词 | [writing](references/writing.md)「严谨性」 | `check_text.py --mode consistency` |
 | 术语、公式、概念、方法首现解释；论文原文英文对照；领域通用概念分解 | [writing](references/writing.md)「术语、公式、概念与方法的首现解释」、[paper-report-ppt](references/paper-report-ppt.md) | 人工逐节/逐页核对；术语登记项目术语表 |
+| 观众看不懂、逻辑跳步、概念未解释、目标与问题不对应 | [writing](references/writing.md)「文本服务对象：读者路径与逻辑检查」 | 按读者顺序通读并逐条核对 |
 | 文本一致性：README / 开发文档 / Obsidian / 清单同一说法 | [writing](references/writing.md)「文本一致性」 | `check_text.py --mode consistency` |
 | 去 AI 味、humanizer、用户说「注意文本规范」 | [writing](references/writing.md)「去 AI 味」 | `check_text.py --mode consistency --warnings` |
 | 统一导出、逐条判断、回填 | [writing](references/writing.md)「统一导出、逐条判断、回填」 | `<kf-proposal>/scripts/ui_text_check.py` |
