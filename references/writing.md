@@ -13,6 +13,7 @@
 | 写法、排版、字体的定义 | `fundamental note`「格式」 |
 | 论文格式 | Word 见 `office word`（由 `data note`「格式规范」指向）；LaTeX 见 `academic-writing-skill` 的 `latex-paper-en` / `latex-thesis-zh` |
 | 语体与用词 | `data note`「语言风格规范」；学术语体、汇报稿与 PPT 的细则在 `project note-产出-论文-语言风格`、`project note-产出-汇报稿`、`project note-产出-ppt` |
+| 论文结构 | `project note-产出-论文-论文结构`（前期调研：研究背景、困难、研究现状；研究内容：研究目标、研究内容、创新点；总结：研究内容验证、仿真/实验定量结果、与现有研究比的进步） |
 | 笔记写法 | `note note` |
 | 文件与数据管理 | `data note` |
 
